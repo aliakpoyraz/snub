@@ -1,0 +1,41 @@
+name: Bug report
+description: The button is missing somewhere, a block fails, or something looks wrong.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you click, and what did you expect instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where on X?
+      options:
+        - Home timeline
+        - A post's own page
+        - Replies under a post
+        - A profile
+        - Followers, likes or reposts list
+        - Search results
+        - Somewhere else
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Snub version
+      description: Shown on chrome://extensions
+      placeholder: "2.0.0"
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and X language
+      placeholder: "Chrome 143, X in English"
+  - type: textarea
+    id: shot
+    attributes:
+      label: Screenshot
+      description: A screenshot of the post or list helps a lot, since X changes its layout from time to time. Crop out anything private.

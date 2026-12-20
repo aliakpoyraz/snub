@@ -1,0 +1,10 @@
+.DS_Store
+dist/
+node_modules/
+.playwright-cli/
+test/.profile/
+test/out/
+CLAUDE.md
+AGENTS.md
+graphify-out/
+site/public/

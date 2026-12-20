@@ -1,0 +1,152 @@
+{
+  "extName": {
+    "message": "Snub: One-Click Block for X"
+  },
+  "extDescription": {
+    "message": "Block or mute anyone on X with one click, right from the post. Undo in a tap. Free and open source (MIT)."
+  },
+  "actionBlock": {
+    "message": "Block"
+  },
+  "actionMute": {
+    "message": "Mute"
+  },
+  "btnTitleBlock": {
+    "message": "Block @$1 (Shift-click to mute)"
+  },
+  "btnTitleMute": {
+    "message": "Mute @$1 (Shift-click to block)"
+  },
+  "btnDoneBlock": {
+    "message": "@$1 is blocked"
+  },
+  "btnDoneMute": {
+    "message": "@$1 is muted"
+  },
+  "toastBlocked": {
+    "message": "Blocked @$1"
+  },
+  "toastMuted": {
+    "message": "Muted @$1"
+  },
+  "toastUndo": {
+    "message": "Undo"
+  },
+  "toastUnblocked": {
+    "message": "Unblocked @$1"
+  },
+  "toastUnmuted": {
+    "message": "Unmuted @$1"
+  },
+  "errAuth": {
+    "message": "Sign in to X first, then try again."
+  },
+  "errRate": {
+    "message": "X is limiting blocks right now. Wait a minute and try again."
+  },
+  "errBlock": {
+    "message": "Couldn't block @$1. Try again in a moment."
+  },
+  "errMute": {
+    "message": "Couldn't mute @$1. Try again in a moment."
+  },
+  "errUndo": {
+    "message": "Couldn't undo. Open @$1's profile to undo it there."
+  },
+  "totalLabel": {
+    "message": "Accounts blocked or muted"
+  },
+  "statBlocked": {
+    "message": "$1 blocked"
+  },
+  "statMuted": {
+    "message": "$1 muted"
+  },
+  "statToday": {
+    "message": "$1 today"
+  },
+  "pausedCaption": {
+    "message": "Paused. The buttons are hidden on X."
+  },
+  "switchLabel": {
+    "message": "Show Snub buttons on X"
+  },
+  "tabActivity": {
+    "message": "Activity"
+  },
+  "tabSettings": {
+    "message": "Settings"
+  },
+  "emptyTitle": {
+    "message": "Nothing here yet"
+  },
+  "emptyBody": {
+    "message": "Open X and press the button next to any post to block its author."
+  },
+  "rowUnblock": {
+    "message": "Unblock"
+  },
+  "rowUnmute": {
+    "message": "Unmute"
+  },
+  "rowMuted": {
+    "message": "muted"
+  },
+  "undoOpened": {
+    "message": "No X tab is open, so the profile opened in a new tab. Undo it there."
+  },
+  "setActionLabel": {
+    "message": "When I click the button"
+  },
+  "setActionHint": {
+    "message": "Shift-click does the other one."
+  },
+  "setHideLabel": {
+    "message": "Hide their posts right away"
+  },
+  "setHideHint": {
+    "message": "Their posts disappear from the page you're on."
+  },
+  "setConfirmLabel": {
+    "message": "Ask for a second click"
+  },
+  "setConfirmHint": {
+    "message": "The button pulses after the first click. Click it again to confirm."
+  },
+  "setHoverLabel": {
+    "message": "Show the button only on hover"
+  },
+  "setListsLabel": {
+    "message": "Add the button to people lists"
+  },
+  "setListsHint": {
+    "message": "Followers, following, likes, reposts and search results."
+  },
+  "clearHistory": {
+    "message": "Clear history"
+  },
+  "clearConfirm": {
+    "message": "Clear $1 entries? Click again."
+  },
+  "historyNote": {
+    "message": "History stays on this computer. Clearing it does not unblock anyone."
+  },
+  "footerFree": {
+    "message": "Free · open source · MIT"
+  },
+  "footerSource": {
+    "message": "Source code"
+  },
+  "footerIssue": {
+    "message": "Report a bug"
+  },
+  "toastConfirmInX": {
+    "message": "X wants you to confirm. Finish the block in its dialog."
+  },
+  "btnArmedBlock": {
+    "message": "Click again to block @$1"
+  },
+  "btnArmedMute": {
+    "message": "Click again to mute @$1"
+  }
+}

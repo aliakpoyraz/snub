@@ -1,0 +1,264 @@
+/* Snub, in-page styles. Everything is scoped to .snub-* so X's own CSS is untouched. */
+
+.snub-btn,
+.snub-toast {
+  --snub-s1: 4px;
+  --snub-s2: 8px;
+  --snub-s3: 12px;
+  --snub-s4: 16px;
+  --snub-s6: 24px;
+  --snub-fs-sm: 13px;
+  --snub-fs-md: 15px;
+  --snub-size: 20px;
+  --snub-size-cell: 28px;
+  --snub-icon: 12px;
+  --snub-icon-cell: 16px;
+  --snub-r-pill: 999px;
+  --snub-r-md: 12px;
+  --snub-muted: #71767b;
+  --snub-signal: #f4212e;
+  --snub-signal-deep: #d4141f;
+  --snub-signal-halo: rgba(244, 33, 46, 0.2);
+  --snub-on-signal: #ffffff;
+  --snub-ink: #17141f;
+  --snub-on-ink: #ffffff;
+  --snub-on-ink-muted: rgba(255, 255, 255, 0.16);
+  --snub-signal-on-ink: #ff7b6e;
+  --snub-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --snub-font: TwitterChirp, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* ------------------------------------------------------------ button */
+/* One fixed size in every state, so the row never shifts. */
+
+.snub-btn {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  width: var(--snub-size);
+  height: var(--snub-size);
+  margin: 0 0 0 var(--snub-s2);
+  border-radius: var(--snub-r-pill);
+  background-color: var(--snub-signal);
+  color: var(--snub-on-signal);
+  vertical-align: middle;
+  cursor: pointer;
+  transition:
+    background-color 150ms var(--snub-ease),
+    box-shadow 150ms var(--snub-ease),
+    color 150ms var(--snub-ease),
+    opacity 150ms var(--snub-ease),
+    transform 150ms var(--snub-ease);
+}
+
+.snub-btn--cell {
+  --snub-size: var(--snub-size-cell);
+  --snub-icon: var(--snub-icon-cell);
+  margin: 0 var(--snub-s2) 0 auto;
+}
+
+.snub-btn__icon {
+  width: var(--snub-icon);
+  height: var(--snub-icon);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.snub-btn:hover {
+  background-color: var(--snub-signal-deep);
+  box-shadow: 0 0 0 3px var(--snub-signal-halo);
+  transform: scale(1.1);
+}
+
+.snub-btn:active {
+  transform: scale(0.94);
+}
+
+.snub-btn:focus-visible {
+  outline: 2px solid var(--snub-signal);
+  outline-offset: 2px;
+}
+
+/* waiting for the second click */
+.snub-btn[data-state="armed"] {
+  background-color: var(--snub-signal-deep);
+  animation: snub-armed 900ms ease-in-out infinite;
+}
+
+.snub-btn[data-state="busy"] {
+  cursor: progress;
+  animation: snub-pulse 700ms ease-in-out infinite alternate;
+}
+
+.snub-btn[data-state="done"],
+.snub-btn[data-state="done"]:hover {
+  cursor: default;
+  background-color: transparent;
+  color: var(--snub-signal);
+  box-shadow: inset 0 0 0 1.5px var(--snub-signal);
+  transform: none;
+  animation: none;
+}
+
+.snub-btn--drop .snub-btn__icon {
+  animation: snub-drop 420ms var(--snub-ease);
+}
+
+@keyframes snub-armed {
+  0%, 100% { box-shadow: 0 0 0 2px var(--snub-signal-halo); }
+  50% { box-shadow: 0 0 0 6px var(--snub-signal-halo); }
+}
+
+@keyframes snub-drop {
+  0% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(3px) scale(0.78); }
+  70% { transform: translateY(-1px) scale(1.08); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes snub-pulse {
+  from { opacity: 1; }
+  to { opacity: 0.35; }
+}
+
+/* settings */
+
+.snub-off .snub-btn,
+.snub-no-lists .snub-btn--cell {
+  display: none;
+}
+
+.snub-hover-only [data-snub-host]:not(:hover) .snub-btn:not([data-state]):not(:focus-visible) {
+  opacity: 0;
+}
+
+/* hidden posts */
+
+[data-snub-leaving] {
+  opacity: 0.25;
+  transition: opacity 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-snub-gone] {
+  display: none !important;
+}
+
+/* while the fallback drives X's own menu, keep it out of sight */
+.snub-automating #layers,
+.snub-automating [data-base-ui-portal] {
+  opacity: 0 !important;
+}
+
+/* ------------------------------------------------------------ toast */
+
+.snub-toast {
+  position: fixed;
+  left: 50%;
+  bottom: var(--snub-s6);
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  gap: var(--snub-s3);
+  max-width: calc(100vw - var(--snub-s6) * 2);
+  padding: var(--snub-s2) var(--snub-s2) var(--snub-s2) var(--snub-s4);
+  min-height: 44px;
+  box-sizing: border-box;
+  border-radius: var(--snub-r-md);
+  background: var(--snub-ink);
+  color: var(--snub-on-ink);
+  box-shadow:
+    0 0 0 1px var(--snub-on-ink-muted),
+    0 8px 24px rgba(0, 0, 0, 0.28);
+  font: 400 var(--snub-fs-md) / 1.3 var(--snub-font);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, var(--snub-s4));
+  transition:
+    opacity 180ms var(--snub-ease),
+    transform 220ms var(--snub-ease),
+    visibility 0s linear 220ms;
+}
+
+.snub-toast--in {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+  transition:
+    opacity 180ms var(--snub-ease),
+    transform 220ms var(--snub-ease),
+    visibility 0s;
+}
+
+.snub-toast__mark {
+  flex: none;
+  width: var(--snub-s2);
+  height: var(--snub-s2);
+  border-radius: var(--snub-r-pill);
+  background: var(--snub-signal);
+}
+
+.snub-toast[data-tone="error"] .snub-toast__mark {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--snub-signal);
+}
+
+.snub-toast__text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.snub-toast[data-tone="error"] .snub-toast__text {
+  white-space: normal;
+  padding-right: var(--snub-s2);
+}
+
+.snub-toast__undo {
+  all: unset;
+  box-sizing: border-box;
+  flex: none;
+  height: 28px;
+  padding: 0 var(--snub-s3);
+  border-radius: var(--snub-r-pill);
+  color: var(--snub-signal-on-ink);
+  font: 700 var(--snub-fs-md) / 28px var(--snub-font);
+  cursor: pointer;
+}
+
+.snub-toast__undo[hidden] {
+  display: none;
+}
+
+.snub-toast__undo:hover {
+  background: var(--snub-on-ink-muted);
+}
+
+.snub-toast__undo:focus-visible {
+  outline: 2px solid var(--snub-signal-on-ink);
+  outline-offset: 1px;
+}
+
+.snub-toast__undo:disabled {
+  opacity: 0.5;
+  cursor: progress;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snub-btn,
+  .snub-btn__icon,
+  .snub-toast,
+  .snub-toast--in,
+  [data-snub-leaving] {
+    transition: none;
+    animation: none !important;
+  }
+}

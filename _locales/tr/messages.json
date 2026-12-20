@@ -1,0 +1,152 @@
+{
+  "extName": {
+    "message": "Snub: X'te tek tıkla engelle"
+  },
+  "extDescription": {
+    "message": "X'te herkesi gönderinin yanından tek tıkla engelle ya da sessize al, istersen geri al. Ücretsiz ve açık kaynak (MIT)."
+  },
+  "actionBlock": {
+    "message": "Engelle"
+  },
+  "actionMute": {
+    "message": "Sessize al"
+  },
+  "btnTitleBlock": {
+    "message": "@$1 hesabını engelle (Shift ile tıkla: sessize al)"
+  },
+  "btnTitleMute": {
+    "message": "@$1 hesabını sessize al (Shift ile tıkla: engelle)"
+  },
+  "btnDoneBlock": {
+    "message": "@$1 engellendi"
+  },
+  "btnDoneMute": {
+    "message": "@$1 sessize alındı"
+  },
+  "toastBlocked": {
+    "message": "@$1 engellendi"
+  },
+  "toastMuted": {
+    "message": "@$1 sessize alındı"
+  },
+  "toastUndo": {
+    "message": "Geri al"
+  },
+  "toastUnblocked": {
+    "message": "@$1 hesabının engeli kaldırıldı"
+  },
+  "toastUnmuted": {
+    "message": "@$1 hesabının sesi açıldı"
+  },
+  "errAuth": {
+    "message": "Önce X'te oturum aç, sonra tekrar dene."
+  },
+  "errRate": {
+    "message": "X şu an engellemeleri sınırlıyor. Bir dakika bekleyip tekrar dene."
+  },
+  "errBlock": {
+    "message": "@$1 engellenemedi. Biraz sonra tekrar dene."
+  },
+  "errMute": {
+    "message": "@$1 sessize alınamadı. Biraz sonra tekrar dene."
+  },
+  "errUndo": {
+    "message": "Geri alınamadı. @$1 profilinden kaldırabilirsin."
+  },
+  "totalLabel": {
+    "message": "Engellenen ya da sessize alınan hesap"
+  },
+  "statBlocked": {
+    "message": "$1 engelli"
+  },
+  "statMuted": {
+    "message": "$1 sessizde"
+  },
+  "statToday": {
+    "message": "bugün $1"
+  },
+  "pausedCaption": {
+    "message": "Duraklatıldı. X'te düğmeler gizli."
+  },
+  "switchLabel": {
+    "message": "X'te Snub düğmelerini göster"
+  },
+  "tabActivity": {
+    "message": "Geçmiş"
+  },
+  "tabSettings": {
+    "message": "Ayarlar"
+  },
+  "emptyTitle": {
+    "message": "Henüz kimse yok"
+  },
+  "emptyBody": {
+    "message": "X'i aç, bir gönderinin yanındaki düğmeye bas; yazan hesap engellensin."
+  },
+  "rowUnblock": {
+    "message": "Engeli kaldır"
+  },
+  "rowUnmute": {
+    "message": "Sesini aç"
+  },
+  "rowMuted": {
+    "message": "sessizde"
+  },
+  "undoOpened": {
+    "message": "Açık X sekmesi yok; profil yeni sekmede açıldı, oradan kaldırabilirsin."
+  },
+  "setActionLabel": {
+    "message": "Düğmeye basınca"
+  },
+  "setActionHint": {
+    "message": "Shift ile tıklarsan diğerini yapar."
+  },
+  "setHideLabel": {
+    "message": "Gönderilerini hemen gizle"
+  },
+  "setHideHint": {
+    "message": "Açık sayfadaki gönderileri anında kaybolur."
+  },
+  "setConfirmLabel": {
+    "message": "İkinci tıkla onay iste"
+  },
+  "setConfirmHint": {
+    "message": "İlk tıklamada düğme nabız gibi atar, onaylamak için bir kez daha tıkla."
+  },
+  "setHoverLabel": {
+    "message": "Düğmeyi yalnızca gönderinin üstüne gelince göster"
+  },
+  "setListsLabel": {
+    "message": "Kişi listelerine de ekle"
+  },
+  "setListsHint": {
+    "message": "Takipçiler, takip edilenler, beğenenler, yeniden gönderenler ve arama sonuçları."
+  },
+  "clearHistory": {
+    "message": "Geçmişi temizle"
+  },
+  "clearConfirm": {
+    "message": "$1 kayıt silinsin mi? Tekrar tıkla."
+  },
+  "historyNote": {
+    "message": "Geçmiş yalnızca bu bilgisayarda durur. Temizlemek kimsenin engelini kaldırmaz."
+  },
+  "footerFree": {
+    "message": "Ücretsiz · açık kaynak · MIT"
+  },
+  "footerSource": {
+    "message": "Kaynak kod"
+  },
+  "footerIssue": {
+    "message": "Sorun bildir"
+  },
+  "toastConfirmInX": {
+    "message": "X onay istiyor. Engellemeyi açılan pencerede tamamla."
+  },
+  "btnArmedBlock": {
+    "message": "@$1 hesabını engellemek için tekrar tıkla"
+  },
+  "btnArmedMute": {
+    "message": "@$1 hesabını sessize almak için tekrar tıkla"
+  }
+}

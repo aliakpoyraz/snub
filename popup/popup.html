@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Snub</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="top">
+      <h1 class="wordmark">
+        <svg class="wordmark__icon" viewBox="16 16 96 96" aria-hidden="true">
+          <rect x="16" y="16" width="96" height="96" rx="24" fill="#f4212e" />
+          <circle cx="64" cy="64" r="26" fill="none" stroke="#fff" stroke-width="12" />
+          <path d="M45.6 45.6 82.4 82.4" stroke="#f4212e" stroke-width="20" stroke-linecap="round" />
+          <path d="M45.6 45.6 82.4 82.4" stroke="#fff" stroke-width="12" stroke-linecap="round" />
+        </svg>
+        snub
+      </h1>
+      <input type="checkbox" role="switch" class="toggle" id="enabled" data-i18n-aria="switchLabel" />
+    </header>
+
+    <section class="tally" aria-live="polite">
+      <p class="tally__number"><span id="total">0</span> <span class="sr-only" data-i18n="totalLabel"></span></p>
+      <p class="tally__caption" id="caption"></p>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button type="button" role="tab" class="tabs__tab" id="tab-activity" aria-controls="panel-activity" aria-selected="true" data-i18n="tabActivity"></button>
+      <button type="button" role="tab" class="tabs__tab" id="tab-settings" aria-controls="panel-settings" aria-selected="false" tabindex="-1" data-i18n="tabSettings"></button>
+    </nav>
+
+    <main class="panels">
+      <section class="panel" id="panel-activity" role="tabpanel" aria-labelledby="tab-activity">
+        <p class="note" id="undo-note" hidden></p>
+        <ul class="feed" id="feed"></ul>
+        <div class="empty" id="empty" hidden>
+          <p class="empty__title" data-i18n="emptyTitle"></p>
+          <p class="empty__body" data-i18n="emptyBody"></p>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
+        <fieldset class="setting setting--stack">
+          <legend class="setting__label" data-i18n="setActionLabel"></legend>
+          <div class="segmented">
+            <label class="segmented__option">
+              <input type="radio" name="action" value="block" />
+              <span data-i18n="actionBlock"></span>
+            </label>
+            <label class="segmented__option">
+              <input type="radio" name="action" value="mute" />
+              <span data-i18n="actionMute"></span>
+            </label>
+          </div>
+          <p class="setting__hint" data-i18n="setActionHint"></p>
+        </fieldset>
+
+        <label class="setting">
+          <span class="setting__text">
+            <span class="setting__label" data-i18n="setHideLabel"></span>
+            <span class="setting__hint" data-i18n="setHideHint"></span>
+          </span>
+          <input type="checkbox" role="switch" class="toggle" data-setting="hidePosts" />
+        </label>
+
+        <label class="setting">
+          <span class="setting__text">
+            <span class="setting__label" data-i18n="setConfirmLabel"></span>
+            <span class="setting__hint" data-i18n="setConfirmHint"></span>
+          </span>
+          <input type="checkbox" role="switch" class="toggle" data-setting="confirm" />
+        </label>
+
+        <label class="setting">
+          <span class="setting__text">
+            <span class="setting__label" data-i18n="setListsLabel"></span>
+            <span class="setting__hint" data-i18n="setListsHint"></span>
+          </span>
+          <input type="checkbox" role="switch" class="toggle" data-setting="inLists" />
+        </label>
+
+        <label class="setting">
+          <span class="setting__text">
+            <span class="setting__label" data-i18n="setHoverLabel"></span>
+          </span>
+          <input type="checkbox" role="switch" class="toggle" data-setting="hoverOnly" />
+        </label>
+
+        <div class="setting setting--stack">
+          <button type="button" class="link-button" id="clear" data-i18n="clearHistory"></button>
+          <p class="setting__hint" data-i18n="historyNote"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span data-i18n="footerFree"></span>
+      <span class="foot__links">
+        <a href="https://github.com/aliakpoyraz/snub" target="_blank" rel="noopener" data-i18n="footerSource"></a>
+        <a href="https://github.com/aliakpoyraz/snub/issues" target="_blank" rel="noopener" data-i18n="footerIssue"></a>
+      </span>
+    </footer>
+
+    <script src="../src/shared.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

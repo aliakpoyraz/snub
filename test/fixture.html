@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>fixture</title>
+<style>
+  /* A stand-in for X's markup (December 2026 app, plus one post in the older markup),
+     close enough to exercise the content script. */
+  body { margin: 0; background: #000; color: #e7e9ea; font: 15px/20px -apple-system, system-ui, sans-serif; }
+  nav { position: fixed; left: 0; top: 0; width: 200px; padding: 16px; }
+  nav a { color: #e7e9ea; display: block; padding: 8px 0; text-decoration: none; }
+  main { margin-left: 240px; width: 600px; border-left: 1px solid #2f3336; border-right: 1px solid #2f3336; min-height: 100vh; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li, [data-testid="cellInnerDiv"] { border-bottom: 1px solid #2f3336; }
+  a { color: inherit; text-decoration: none; }
+  [role="article"], article[data-testid="tweet"] { display: block; padding: 12px 16px; cursor: pointer; }
+  .row { display: flex; gap: 8px; }
+  [data-post-avatar] img, .avatar img { width: 40px; height: 40px; border-radius: 50%; display: block; background: #333; }
+  .col { flex: 1; min-width: 0; }
+  .head { display: flex; align-items: center; justify-content: space-between; }
+  .headleft, [data-anchor-to-hovered-child], [id$="-author"], [data-testid="User-Name"], [data-testid="User-Name"] > div { display: flex; align-items: center; gap: 4px; min-width: 0; }
+  [id$="-author"] div { font-weight: 700; }
+  .anchor { align-items: flex-start; }
+  .hoverav { width: 0; height: 40px; }
+  .focal { display: block; padding: 12px 16px; }
+  .focalhead { flex: 1; display: flex; justify-content: space-between; align-items: flex-start; }
+  .namecol { display: flex; flex-direction: column; }
+  .namerow { display: flex; align-items: center; gap: 4px; font-weight: 700; }
+  .focaltext { font-size: 17px; line-height: 24px; margin: 12px 0; }
+  [id$="-author"] span span, .muted { color: #71767b; }
+  a[id$="-time"] { color: #71767b; }
+  button[data-slot="xds-menu-trigger"], [data-testid="caret"] { background: none; border: 0; color: #71767b; cursor: pointer; }
+  [data-slot="embedded-tweet-frame"] { display: block; border: 1px solid #2f3336; border-radius: 16px; padding: 12px; margin-top: 12px; }
+  .cellrow { display: flex; gap: 12px; padding: 12px 16px; align-items: center; }
+  .cellmain { display: flex; align-items: center; justify-content: space-between; flex: 1; }
+  .cellactions { display: flex; align-items: center; gap: 4px; }
+  button[data-slot="xds-button"] { background: #eff3f4; color: #0f1419; border: 0; border-radius: 999px; height: 32px; padding: 0 16px; font-weight: 700; }
+  [role="menu"] { position: fixed; top: 80px; left: 700px; background: #000; box-shadow: 0 0 10px #fff4; padding: 8px 0; }
+  [role="menuitem"] { padding: 12px 16px; cursor: pointer; }
+  .sheet { position: fixed; inset: 0; display: grid; place-items: center; background: #5b708366; }
+</style>
+</head>
+<body>
+<nav data-app-frame-nav>
+  <a href="/home" aria-label="X">X</a>
+  <a href="/home">Home</a>
+  <a href="/explore">Explore</a>
+  <a href="/me_myself" aria-label="Profile">Profile</a>
+</nav>
+<main><ul id="timeline"></ul></main>
+<script>
+  const posts = [
+    { handle: 'spam_bot_42', name: 'Free Crypto Drops', text: 'Claim your airdrop now!!! Link in bio.' },
+    { handle: 'me_myself', name: 'Me', text: 'This is my own post. No button here.' },
+    { handle: 'reply_guy_3000', name: 'Reply Guy', text: 'Actually, well, ummm.', quote: { handle: 'quoted_qwerty', name: 'Quoted Person', text: 'Quoted post.' } },
+    { handle: 'rate_limit_rex', name: 'Rex', text: 'The API will rate limit this one.' },
+    { handle: 'broken_api', name: 'Broken API', text: 'API fails; X asks for confirmation in a dialog.', dialog: true },
+    { handle: 'broken_nodlg', name: 'No Dialog', text: 'API fails; X blocks straight from the menu.' },
+    { handle: 'spam_bot_42', name: 'Free Crypto Drops', text: 'Second post by the same account.' },
+    { handle: 'nice_person', name: 'Nice Person', text: 'Kept for the confirm-mode test.' },
+    { handle: 'ad_account', name: 'Sponsored Thing', text: 'An ad: no timestamp in the header.', ad: true },
+  ];
+  const tl = document.getElementById('timeline');
+  window.__events = [];
+  let n = 0;
+
+  function portal(html) {
+    document.querySelectorAll('[data-base-ui-portal]').forEach((p) => p.remove());
+    if (!html) return null;
+    const p = document.createElement('div');
+    p.setAttribute('data-base-ui-portal', '');
+    p.innerHTML = html;
+    document.body.append(p);
+    return p;
+  }
+
+  function openNewMenu(p) {
+    const menu = portal(`<div role="presentation"><div role="menu" data-slot="xds-menu-content">
+      <div role="menuitem" data-slot="xds-menu-item"><svg data-icon="icon-emoji-sad" width="1" height="1"></svg>Not interested</div>
+      <div role="menuitem" data-slot="xds-menu-item"><svg data-icon="icon-sound-off" width="1" height="1"></svg>Mute @${p.handle}</div>
+      <div role="menuitem" data-slot="xds-menu-item" id="blockitem"><svg data-icon="icon-block" width="1" height="1"></svg>Block @${p.handle}</div>
+    </div></div>`);
+    menu.querySelector('#blockitem').addEventListener('click', () => {
+      if (!p.dialog) {
+        window.__events.push('menu-blocked:' + p.handle);
+        portal(null);
+        return;
+      }
+      const d = portal(`<div role="alertdialog"><p>Block @${p.handle}?</p><button data-slot="xds-button" id="ok">Block</button><button data-slot="xds-button">Cancel</button></div>`);
+      d.querySelector('#ok').addEventListener('click', () => { window.__events.push('dialog-blocked:' + p.handle); portal(null); });
+    });
+  }
+
+  for (const p of posts) {
+    const i = ++n;
+    const li = document.createElement('li');
+    li.dataset.index = String(i);
+    li.innerHTML = `<div role="article" tabindex="0" data-navigation-stop="" data-href="/${p.handle}/status/${i}">
+      <article role="none"><div class="row">
+        <div data-post-avatar="true"><img src="https://pbs.twimg.com/profile_images/${i}/a_normal.png" alt=""></div>
+        <div class="col">
+          <div class="head"><div class="headleft">
+            <div data-anchor-to-hovered-child="" class="anchor">${p.ad ? '<div class="hoverav"></div>' : ''}<div id="_r_${i}_-author">
+              <span><a href="/${p.handle}"><div>${p.name}</div></a></span>
+              <span><a tabindex="-1" href="/${p.handle}"><span>@${p.handle}</span></a></span>
+            </div></div>
+            ${p.ad ? '<span class="muted">Ad</span>' : `<span><a id="_r_${i}_-time" href="/${p.handle}/status/${i}">6h</a></span>`}
+          </div>
+          <div><button data-slot="xds-menu-trigger" aria-haspopup="menu" aria-label="More" class="more">···</button></div></div>
+          <div><span id="_r_${i}_-text">${p.text}</span></div>
+          ${p.quote ? `<div data-slot="embedded-tweet-frame" role="link" tabindex="0" data-href="/${p.quote.handle}/status/99">
+            <article><div data-anchor-to-hovered-child=""><span><span>${p.quote.name}</span> <span>@${p.quote.handle}</span></span></div><div>${p.quote.text}</div></article></div>` : ''}
+          <div><button data-slot="xds-menu-trigger" aria-haspopup="menu" aria-label="Repost">↻</button></div>
+        </div>
+      </div></article></div>`;
+    li.querySelector('[role="article"]').addEventListener('click', () => window.__events.push('navigated:' + p.handle));
+    li.querySelector('.more').addEventListener('click', (e) => { e.stopPropagation(); openNewMenu(p); });
+    tl.append(li);
+  }
+
+  // A post's own page: the opened post has no role="article", no data-href, and its time below the text.
+  if (/^\/focal_fred\/status\/777$/.test(location.pathname)) {
+    const li = document.createElement('li');
+    li.dataset.index = '0';
+    li.innerHTML = `<div tabindex="-1" data-navigation-stop="" class="focal">
+      <div class="row"><div data-post-avatar="true"><img src="https://pbs.twimg.com/profile_images/5/f_normal.png" alt=""></div>
+        <div class="focalhead"><div data-anchor-to-hovered-child="" class="anchor"><div class="hoverav"></div>
+          <div class="namecol">
+            <span class="namerow"><a href="/focal_fred" aria-current="page"><div dir="auto">Focal Fred</div></a><div><span role="button" aria-haspopup="dialog">✓</span></div></span>
+            <span><a tabindex="-1" href="/focal_fred"><span dir="ltr" class="muted">@focal_fred</span></a></span>
+          </div></div>
+          <div class="cellactions"><span><span><button data-slot="xds-button">Follow</button></span></span><button data-slot="xds-menu-trigger" aria-haspopup="menu" aria-label="More">···</button></div>
+        </div></div>
+      <div class="focaltext">The post you opened. The button belongs next to my name.</div>
+      <a href="/focal_fred/status/777" aria-current="page" class="muted">3:45 PM · Dec 20, 2026</a>
+    </div>`;
+    tl.prepend(li);
+  }
+
+  // One post in the older markup (data-testid), whose API call fails, to exercise the old menu path.
+  {
+    const p = { handle: 'legacy_broken', name: 'Legacy Markup' };
+    const cell = document.createElement('div');
+    cell.dataset.testid = 'cellInnerDiv';
+    cell.innerHTML = `<article data-testid="tweet" tabindex="0"><div class="row">
+      <div class="avatar" data-testid="UserAvatar-Container-${p.handle}"><img src="https://pbs.twimg.com/profile_images/7/a_normal.png" alt=""></div>
+      <div class="col"><div class="head"><div data-testid="User-Name">
+        <div><a href="/${p.handle}" role="link"><span>${p.name}</span></a></div>
+        <div class="muted"><a href="/${p.handle}" role="link" tabindex="-1">@${p.handle}</a><span>·</span><a href="/${p.handle}/status/50" role="link"><time datetime="2026-12-20">6h</time></a></div>
+      </div><button data-testid="caret" aria-haspopup="menu" aria-label="More">···</button></div>
+      <div>Old markup, API fails, old menu with a confirmation sheet.</div></div></div></article>`;
+    cell.querySelector('[data-testid="caret"]').addEventListener('click', (e) => {
+      e.stopPropagation();
+      const layers = document.getElementById('layers') || Object.assign(document.body.appendChild(document.createElement('div')), { id: 'layers' });
+      layers.innerHTML = `<div role="menu"><div role="menuitem" data-testid="block">Block @${p.handle}</div></div>`;
+      layers.querySelector('[data-testid="block"]').addEventListener('click', () => {
+        layers.innerHTML = `<div class="sheet"><div data-testid="confirmationSheetDialog"><button data-testid="confirmationSheetConfirm">Block</button></div></div>`;
+        layers.querySelector('[data-testid="confirmationSheetConfirm"]').addEventListener('click', () => {
+          window.__events.push('menu-blocked:' + p.handle);
+          layers.innerHTML = '';
+        });
+      });
+    });
+    tl.append(cell);
+  }
+
+  // People list (followers / reposts), current markup
+  for (const [handle, name, label] of [['list_person', 'List Person', 'Follow'], ['me_myself', 'Me', '']]) {
+    const li = document.createElement('li');
+    li.dataset.index = String(++n);
+    li.innerHTML = `<div role="link" tabindex="0" data-navigation-stop="" data-href="/${handle}">
+      <a aria-hidden="true" href="/${handle}" tabindex="-1"></a>
+      <div class="cellrow"><a href="/${handle}" class="avatar"><img src="https://pbs.twimg.com/profile_images/9/b_normal.png" alt=""></a>
+        <div class="cellmain">
+          <div><span><a href="/${handle}"><div>${name}</div></a></span><span><a tabindex="-1" href="/${handle}"><span class="muted">@${handle}</span></a></span></div>
+          ${label ? `<div class="cellactions"><span><button data-slot="xds-button">${label}</button></span><button data-slot="xds-menu-trigger" aria-haspopup="menu" aria-label="More">···</button></div>` : ''}
+        </div></div></div>`;
+    li.firstElementChild.addEventListener('click', () => window.__events.push('navigated:' + handle));
+    tl.append(li);
+  }
+</script>
+</body>
+</html>

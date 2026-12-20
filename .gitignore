@@ -8,3 +8,5 @@ CLAUDE.md
 AGENTS.md
 graphify-out/
 site/public/
+# Chrome Web Store listing, images and their sources stay local
+store/

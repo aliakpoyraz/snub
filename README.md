@@ -37,7 +37,7 @@ Free, open source, MIT licensed. No account, no analytics, no servers.
 - Light and dark popup, **English and Turkish**
 
 <p align="center">
-  <img src="store/out/screenshot-2-en.png" alt="The Undo toast and the popup history" width="720">
+  <img src="docs/screenshot-2-en.png" alt="The Undo toast and the popup history" width="720">
 </p>
 
 ## Install
@@ -70,7 +70,6 @@ Snub collects nothing. Settings sync through your Chrome profile; the block hist
 ```sh
 source scripts/env.sh     # paths to playwright-core and a Chromium build
 node test/e2e.mjs         # loads the extension against a stand-in X page with a fake API
-sh store/render-all.sh    # store screenshots, promo tiles, the README banner and social preview
 node site/build.mjs       # builds snub.aliakpoyraz.com into site/public
 sh scripts/build.sh       # writes dist/snub-<version>.zip for the Chrome Web Store
 ```
@@ -98,7 +97,7 @@ X'te her gönderinin yanına kırmızı bir düğme ekler. Tıkla, yazan hesap e
 Ücretsiz, açık kaynak, MIT lisanslı. Hesap yok, analitik yok, sunucu yok. Web sitesi: [snub.aliakpoyraz.com/tr](https://snub.aliakpoyraz.com/tr/)
 
 <p align="center">
-  <img src="store/out/screenshot-1-tr.png" alt="Snub, X'te her gönderinin yanına engelleme düğmesi ekler" width="720">
+  <img src="docs/screenshot-1-tr.png" alt="Snub, X'te her gönderinin yanına engelleme düğmesi ekler" width="720">
 </p>
 
 ## Özellikler

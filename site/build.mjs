@@ -261,7 +261,7 @@ const pngSize = (rel) => {
 };
 
 const home = (L) => {
-  const [popW, popH] = pngSize(`store/img/popup-activity-${L.lang}-light.png`);
+  const [popW, popH] = pngSize(`site/src/img/popup-${L.lang}-light.png`);
   const jsonld = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
@@ -399,7 +399,7 @@ copy('docs/social-preview.png', 'assets/og-en.png');
 copy('site/src/og-tr.png', 'assets/og-tr.png');
 for (const lang of ['en', 'tr']) {
   for (const scheme of ['light', 'dark']) {
-    copy(`store/img/popup-activity-${lang}-${scheme}.png`, `assets/popup-${lang}-${scheme}.png`);
+    copy(`site/src/img/popup-${lang}-${scheme}.png`, `assets/popup-${lang}-${scheme}.png`);
   }
 }
 

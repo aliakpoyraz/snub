@@ -28,7 +28,7 @@ body:
     attributes:
       label: Snub version
       description: Shown on chrome://extensions
-      placeholder: "2.0.0"
+      placeholder: "1.0.0"
   - type: input
     id: browser
     attributes:

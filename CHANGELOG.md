@@ -1,8 +1,8 @@
 # Changelog
 
-## 2.0.0 (2026-12-20)
+## 1.0.0 (2026-12-20)
 
-A full rewrite under a new name: **1 Click Block (X)** is now **Snub**.
+The first release of **Snub**, a full rewrite of **1 Click Block (X)** under a new name.
 
 ### Added
 

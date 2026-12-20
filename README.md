@@ -24,7 +24,7 @@ Free, open source, MIT licensed. No account, no analytics, no servers.
   <img src="docs/demo.gif" alt="Clicking the red button blocks the author, the post leaves the timeline, Undo brings it back, and Shift-click mutes" width="640">
 </p>
 
-> Formerly **1 Click Block (X)**. Version 2 is a full rewrite under a new name.
+> Formerly **1 Click Block (X)**. Snub is a full rewrite under a new name.
 
 ## Features
 

@@ -9,8 +9,9 @@ const root = resolve(here, '..');
 const out = resolve(here, 'public');
 const SITE = 'https://snub.aliakpoyraz.com';
 const REPO = 'https://github.com/aliakpoyraz/snub';
-// Fill in once the Chrome Web Store listing is live; until then the button leads to #install.
-const STORE_URL = '';
+// Chrome Web Store listing; when empty, the button leads to #install.
+const STORE_URL =
+  'https://chromewebstore.google.com/detail/snub-one-click-block-for/lfpafncpmkijpgkbomjbchgflmajgjco';
 const version = JSON.parse(readFileSync(resolve(root, 'manifest.json'), 'utf8')).version;
 
 const ICON =

@@ -42,7 +42,7 @@ Free, open source, MIT licensed. No account, no analytics, no servers.
 
 ## Install
 
-**Chrome Web Store:** coming soon.
+**Chrome Web Store:** [Add Snub to Chrome](https://chromewebstore.google.com/detail/snub-one-click-block-for/lfpafncpmkijpgkbomjbchgflmajgjco), free.
 
 **From source:**
 
@@ -112,7 +112,7 @@ X'te her gönderinin yanına kırmızı bir düğme ekler. Tıkla, yazan hesap e
 
 ## Kurulum
 
-**Chrome Web Mağazası:** yakında.
+**Chrome Web Mağazası:** [Snub'ı Chrome'a ekle](https://chromewebstore.google.com/detail/snub-one-click-block-for/lfpafncpmkijpgkbomjbchgflmajgjco), ücretsiz.
 
 **Kaynaktan:**
 
